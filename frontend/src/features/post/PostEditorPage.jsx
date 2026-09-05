@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import { useCreatePostMutation, useGetPostQuery, useUpdatePostMutation } from './postApi'
-import { useGetMeQuery } from '@/features/auth/authApi'
+import { useGetUserQuery } from '@/features/auth/authApi'
 import RichTextEditor from '@/components/ui/RichTextEditor'
 import Field, { CheckboxField } from '@/components/ui/Field'
 import QueryState from '@/components/ui/QueryState'
@@ -18,7 +18,7 @@ export default function PostEditorPage() {
   const navigate = useNavigate()
   const { toast } = useDialog()
 
-  const { data: me, isLoading: meLoading } = useGetMeQuery()
+  const { data: me, isLoading: meLoading } = useGetUserQuery()
   const { data: post, isLoading: postLoading, error } = useGetPostQuery(postId, { skip: !isEdit })
 
   const [createPost, { isLoading: creating }] = useCreatePostMutation()

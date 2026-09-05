@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 
 import { baseApi } from '@/api/baseApi'
-import { useGetMeQuery, useLogoutMutation } from '@/features/auth/authApi'
+import { useGetUserQuery, useLogoutMutation } from '@/features/auth/authApi'
 import { useDispatch } from 'react-redux'
 
 export default function Header() {
@@ -10,7 +10,7 @@ export default function Header() {
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
 
-  const { data: me } = useGetMeQuery()
+  const { data: me } = useGetUserQuery()
   const [logout] = useLogoutMutation()
 
   const onLogout = async () => {

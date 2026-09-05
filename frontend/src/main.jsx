@@ -9,11 +9,9 @@ import DialogProvider from '@/components/ui/DialogProvider'
 import '@/index.css'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
     <Provider store={store}>
       <DialogProvider>
         <RouterProvider router={router} />
       </DialogProvider>
-    </Provider>
-  </StrictMode>,
+    </Provider>,
 )

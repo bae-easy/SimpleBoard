@@ -11,6 +11,7 @@ import static com.example.simpleboard.account.user.domain.QUser.user;
 import static com.example.simpleboard.post.comment.domain.QComment.comment;
 import static com.example.simpleboard.post.post.domain.QPost.post;
 
+// 아무것도 안함
 @RequiredArgsConstructor
 public class CommentRepositoryImpl implements CustomCommentRepository {
 

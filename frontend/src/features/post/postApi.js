@@ -63,13 +63,13 @@ export const postApi = baseApi.injectEndpoints({
       providesTags: (result, error, postId) => [{ type: 'Comment', id: postId }],
     }),
 
+    // - [수정] parentId 추가 (기본값 null)
     addComment: builder.mutation({
-      query: ({ postId, content }) => ({
+      query: ({ postId, content, parentId = null }) => ({
         url: '/comments',
         method: 'POST',
-        body: { postId, content },
+        body: { postId, content, parentId },
       }),
-      // 목록의 댓글 수까지 같이 갱신되어야 한다.
       invalidatesTags: (result, error, { postId }) => [{ type: 'Comment', id: postId }, LIST_TAG],
     }),
 

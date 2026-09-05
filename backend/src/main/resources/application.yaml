@@ -11,7 +11,7 @@ spring:
     name: simpleboard
 
   datasource:
-    url: jdbc:mysql://localhost:3306/simpleboard?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    url: jdbc:mysql://localhost:3307/simpleboard?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: ${DB_USERNAME:root}
     # docker-compose.yml 의 MYSQL_ROOT_PASSWORD 와 같은 기본값이다. 운영에서는 환경변수로 덮어쓴다.

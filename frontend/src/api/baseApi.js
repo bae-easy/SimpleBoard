@@ -5,7 +5,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
  * 백엔드 루트(`/posts`, `/users` ...)로 넘긴다. 운영 리버스 프록시도 같은 규칙이어야 한다.
  */
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: '/api',
+  baseUrl: 'http://localhost:8080/', // '/api'
   credentials: 'include', // 인증이 HttpOnly 쿠키 기반이다.
 })
 

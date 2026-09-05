@@ -3,7 +3,7 @@ import { baseApi, unwrapEnvelope } from '@/api/baseApi'
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     /** 이 쿼리의 결과가 곧 로그인 상태다. 401 이면 비로그인. */
-    getMe: builder.query({
+    getUser: builder.query({ // GetMe -> GetUser
       query: () => '/users',
       transformResponse: unwrapEnvelope,
       providesTags: ['User'],
@@ -41,7 +41,7 @@ export const authApi = baseApi.injectEndpoints({
 })
 
 export const {
-  useGetMeQuery,
+  useGetUserQuery,
   useLoginMutation,
   useLogoutMutation,
   useRegisterMutation,

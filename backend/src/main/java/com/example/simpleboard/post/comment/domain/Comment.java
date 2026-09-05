@@ -4,15 +4,7 @@ import com.example.simpleboard.account.user.domain.User;
 import com.example.simpleboard.common.config.BooleanConverter;
 import com.example.simpleboard.post.post.domain.Post;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -21,6 +13,8 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -54,11 +48,22 @@ public class Comment {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Seoul")
     private LocalDateTime postDate;
 
-    public static Comment createComment(String content, User writer) {
+    // 셀프 참조: 부모 댓글
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    private Comment parent;
+
+    // 셀프 참조: 자식 대댓글 목록
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
+    @Builder.Default // 빌더로 객체 생성할 때 기본값을 new ArrayList<>()
+    private List<Comment> children = new ArrayList<>();
+
+    public static Comment createComment(String content, User writer, Comment parent) {
         return Comment.builder()
                 .content(content)
                 .writer(writer)
                 .isDelete(false)
+                .parent(parent)
                 .build();
     }
 

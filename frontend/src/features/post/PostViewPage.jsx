@@ -9,7 +9,7 @@ import {
   useLikePostMutation,
 } from './postApi'
 import CommentSection from './CommentSection'
-import { useGetMeQuery } from '@/features/auth/authApi'
+import { useGetUserQuery } from '@/features/auth/authApi'
 import QueryState from '@/components/ui/QueryState'
 import { ArrowLeftIcon, PencilIcon, ThumbsUpIcon, TrashIcon } from '@/components/ui/icons'
 import { useDialog } from '@/hooks/useDialog'
@@ -22,7 +22,7 @@ export default function PostViewPage() {
   const navigate = useNavigate()
   const { toast, confirm } = useDialog()
 
-  const { data: me } = useGetMeQuery()
+  const { data: me } = useGetUserQuery()
   const { data: post, isLoading, error } = useGetPostQuery(postId)
   const { data: comments = [] } = useGetCommentsQuery(postId)
 
@@ -65,7 +65,7 @@ export default function PostViewPage() {
 
   return (
     <QueryState isLoading={isLoading} error={error} isEmpty={!post}>
-      {post && (
+      {post && ( // post가 있는 경우만 렌더링
         // 읽기 화면이라 카드로 감싸지 않고 본문 폭 자체를 좁힌다.
         <article className="mx-auto max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">

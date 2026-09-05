@@ -1,5 +1,6 @@
 package com.example.simpleboard.post.comment.dto;
 
+import com.example.simpleboard.post.comment.domain.Comment;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,4 +24,28 @@ public class CommentResponse {
     private LocalDateTime postDate;
 
     private String writer;
+
+    private int likeCount;
+    private boolean isDelete;
+    private Long parentId; // [추가] 부모 댓글 ID (대댓글 구분용)
+
+    public static CommentResponse from(Comment comment) {
+        return CommentResponse.builder()
+                .postId(comment.getPost().getPostId())
+                .commentId(comment.getCommentId())
+
+                // 삭제된 댓글일 경우 본문 메시지 대체 처리 (Soft 삭제)
+                .content(comment.isDelete() ? "삭제된 댓글입니다." : comment.getContent())
+
+                .postDate(comment.getPostDate())
+
+                // 삭제된 댓글일 경우 작성자 표시 안 함 (또는 알수없음)
+                .writer(comment.isDelete() ? "" : (comment.getWriter() != null ? comment.getWriter().getUserId() : ""))
+
+                // 진짜 삭제
+                .isDelete(comment.isDelete())
+
+                .parentId(comment.getParent() != null ? comment.getParent().getCommentId() : null)
+                .build();
+    }
 }

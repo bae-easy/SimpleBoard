@@ -4,6 +4,7 @@ import { useGetPostCountQuery, useGetPostsQuery } from './postApi'
 import Pagination from '@/components/ui/Pagination'
 import QueryState from '@/components/ui/QueryState'
 import { ChatBubbleIcon } from '@/components/ui/icons'
+import { useEffect } from 'react';
 
 const PAGE_SIZE = 10
 
@@ -13,6 +14,23 @@ export default function PostListPage() {
   const mode = searchParams.get('type') ?? 'normal'
   const keyword = searchParams.get('data') ?? ''
   const page = Number(searchParams.get('page')) || 1
+
+  useEffect(() => {
+    console.log('PostListPage 마운트됨')
+    
+    // - CORS 적용 확인
+    fetch('http://localhost:8080/posts', {
+      method: 'GET',
+      credentials: 'include' // 쿠키 포함 설정
+      })
+      .then(res => res.json())
+      .then(data => console.log('성공:', data))
+      .catch(err => console.error('CORS 에러 발생:', err));
+
+    return () => {
+      console.log('PostListPage 언마운트됨')
+    }
+  }, [])
 
   const { data: posts = [], isLoading, error } = useGetPostsQuery({
     mode,

@@ -1,16 +1,17 @@
 import { useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 
-import { useGetMeQuery, useLoginMutation } from './authApi'
+import { useGetUserQuery, useLoginMutation } from './authApi'
 import { useDialog } from '@/hooks/useDialog'
 import AuthShell from './AuthShell'
 import Field from '@/components/ui/Field'
 import { inputClass } from '@/lib/form'
+import { useEffect } from 'react';
 
 export default function LoginPage() {
   const navigate = useNavigate()
   const { toast } = useDialog()
-  const { data: me, isLoading: meLoading } = useGetMeQuery()
+  const { data: me, isLoading: meLoading } = useGetUserQuery()
   const [login, { isLoading }] = useLoginMutation()
 
   const [form, setForm] = useState({ id: '', password: '' })
@@ -18,7 +19,8 @@ export default function LoginPage() {
   const idRef = useRef(null)
   const passwordRef = useRef(null)
 
-  if (!meLoading && me) return <Navigate to="/posts" replace />
+  // - 이미 로그인된 사용자가 /login에 접근할 때 (replace: 로그인 페이지가 뒤로가기 대상에 남지 않게 하려는 목적)
+  if (!meLoading && me) return <Navigate to="/posts" replace /> 
 
   const onChange = (event) => {
     const { name, value } = event.target
@@ -26,6 +28,7 @@ export default function LoginPage() {
     setErrors((prev) => (prev[name] ? { ...prev, [name]: undefined } : prev))
   }
 
+  // - onSubmit: form 데이터 넘김
   const onSubmit = async (event) => {
     event.preventDefault()
 
