@@ -9,7 +9,7 @@ simpleboard/
 └── docker-compose.yml   개발용 MySQL
 ```
 
-## 실행
+## 🚀 실행
 
 ```bash
 cp .env.example .env      # .env 파일 생성 (생성된 파일에 DB 비밀번호와 JWT 키를 채운다)
@@ -28,16 +28,16 @@ cd backend && ./gradlew bootRun --args='--spring.profiles.active=local'
 테이블은 `ddl-auto: update` 로 엔티티에서 만들어진다. 운영에서는 `validate` 로 바꾸고
 스키마는 마이그레이션 도구로 관리하는 것이 맞다.
 
-## 검증
+## ✅ 검증
 
 ```bash
 cd backend  && ./gradlew test   # 회원가입 → 로그인 → 글/댓글 → 삭제 전체 흐름
 cd frontend && npm run lint && npm test && npm run build
 ```
 
-## 구조
+## 🧱 구조
 
-### 백엔드 (`com.example.simpleboard`)
+### ☕ 백엔드 (`com.example.simpleboard`)
 
 | 패키지 | 역할 |
 | --- | --- |
@@ -50,7 +50,7 @@ cd frontend && npm run lint && npm test && npm run build
 | `common` | 공통 응답 봉투, 예외 처리, QueryDSL 설정 |
 | `cors` | 프론트를 다른 도메인에 띄울 때를 위한 CORS |
 
-### 인증 방식
+### 🔐 인증 방식
 
 - 로그인하면 액세스 토큰(30분)과 리프레시 토큰(14일)을 **HttpOnly 쿠키**로 내려준다.
   자바스크립트가 토큰을 읽을 수 없다.
@@ -60,7 +60,7 @@ cd frontend && npm run lint && npm test && npm run build
   리프레시 토큰 자리에 넣어도 통과하기 때문이다.
 - 로그인 상태를 프론트 스토어에 따로 두지 않는다. `useGetMeQuery()` 의 결과가 곧 로그인 상태다.
 
-### 회원가입 이메일 인증
+### ✉️ 회원가입 이메일 인증
 
 `/mail/send` → `/mail/check` → `/registers` 순서로 진행한다.
 
@@ -74,7 +74,7 @@ cd frontend && npm run lint && npm test && npm run build
 
 관련 설정은 `application.yaml` 의 `app.mail` 에 모여 있다.
 
-### API
+### 🔌 API
 
 모든 응답은 `{ code, message, data }` 로 감싼다.
 
@@ -99,7 +99,7 @@ cd frontend && npm run lint && npm test && npm run build
 | POST | `/comments` | ✔ | 댓글 등록 |
 | DELETE | `/comments/{commentId}` | ✔ | 댓글 삭제 (작성자만) |
 
-### 프론트엔드
+### ⚛️ 프론트엔드
 
 ```
 src/
